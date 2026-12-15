@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELVET NAILS STUDIO | Catálogo, Turnos y Diseño</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #0b0710;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(236, 72, 153, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(244, 114, 182, 0.12) 0%, transparent 50%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #fdf4ff;
+    }
+    .font-editorial { font-family: 'Cormorant Garamond', serif; }
+    .glass-card {
+      background: rgba(20, 13, 29, 0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(244, 114, 182, 0.24);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .btn-gradient {
+      background: linear-gradient(135deg, #ec4899 0%, #9333ea 100%);
+    }
+    .btn-gradient:hover {
+      background: linear-gradient(135deg, #f472b6 0%, #a855f7 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- BARRA SUPERIOR -->
+  <nav class="sticky top-0 z-40 border-b border-pink-400/20 bg-[#0b0710]/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl btn-gradient flex items-center justify-center text-white font-bold shadow-lg shadow-pink-500/20">
+          ✦
+        </div>
+        <div>
+          <h1 id="nav-studio-name" class="font-editorial text-2xl font-bold tracking-wide text-white leading-none">
+            VELVET NAILS STUDIO
+          </h1>
+          <p id="nav-studio-status" class="text-[11px] text-pink-300/80 mt-0.5">Abierto • Turnos disponibles</p>
+        </div>
+      </div>
+
+      <div id="auth-bar" class="flex items-center gap-2">
+        <button type="button" id="btn-open-auth"
+          class="px-4 py-2 rounded-xl btn-gradient text-white text-xs font-bold shadow-md shadow-pink-900/40 cursor-pointer transition">
+          Iniciar Sesión / Registrarme
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO LLAMATIVO -->
+  <header class="max-w-5xl mx-auto w-full px-4 pt-6 pb-4">
+    <div class="glass-card rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-xl">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/15 border border-pink-400/30 text-pink-300 text-[11px] font-semibold">
+          <span>✨</span>
+          <span>Manicuría • Kapping • Soft Gel • Nail Art</span>
+        </span>
+        <h2 class="font-editorial text-3xl md:text-4xl font-bold text-white leading-tight">
+          Elegí tu diseño, reservá tu horario y aboná tu seña sin vueltas.
+        </h2>
+        <p class="text-xs md:text-sm text-purple-100/75">
+          Creá tu cuenta personal para guardar tus turnos, pagar con Mercado Pago o Alias y chatear directo con el estudio.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <a id="hero-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+          class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-xs font-bold transition">
+          💬 WhatsApp Directo
+        </a>
+        <button type="button" data-nav="ubicacion"
+          class="nav-jump px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-pink-300/25 text-pink-200 text-xs font-bold transition cursor-pointer">
+          📍 Ver Ubicación
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ DE NAVEGACIÓN POR ROL -->
+  <div class="max-w-5xl mx-auto w-full px-4 mb-6">
+    <!-- Tabs para Clientas / Visitantes -->
+    <div id="menu-client" class="grid grid-cols-2 sm:grid-cols-5 gap-2 p-1.5 rounded-2xl glass-card">
+      <button type="button" data-tab="catalogo" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-bold btn-gradient text-white cursor-pointer">
+        💅 Catálogo
+      </button>
+      <button type="button" data-tab="reservar" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-bold text-pink-100/80 hover:bg-white/5 cursor-pointer">
+        📅 Reservar y Abonar
+      </button>
+      <button type="button" data-tab="mis-turnos" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-bold text-pink-100/80 hover:bg-white/5 cursor-pointer">
+        🎟️ Mis Turnos
+      </button>
+      <button type="button" data-tab="ubicacion" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-bold text-pink-100/80 hover:bg-white/5 cursor-pointer">
+        📍 Ubicación
+      </button>
+      <button type="button" data-tab="mensajes" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-bold text-pink-100/80 hover:bg-white/5 cursor-pointer col-span-2 sm:col-span-1">
+        💌 Mensajes
+      </button>
+    </div>
+
+    <!-- Tabs exclusivos cuando inicia sesión un ADMINISTRADOR -->
+    <div id="menu-admin" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl glass-card border-amber-400/40">
+      <button type="button" data-tab="admin-turnos" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-bold btn-gradient text-white cursor-pointer">
+        📋 Turnos Reservados
+      </button>
+      <button type="button" data-tab="admin-galeria" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-bold text-pink-100/80 hover:bg-white/5 cursor-pointer">
+        🖼️ Subir / Quitar Fotos
+      </button>
+      <button type="button" data-tab="admin-precios" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-bold text-pink-100/80 hover:bg-white/5 cursor-pointer">
+        💲 Precios y Configuración
+      </button>
+      <button type="button" data-tab="admin-mensajes" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-bold text-pink-100/80 hover:bg-white/5 cursor-pointer">
+        💬 Mensajes de Clientas
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-5xl mx-auto w-full px-4 pb-12 flex-1">
+
+    <!-- ========================================================= -->
+    <!-- VISTAS DE CLIENTA / CATÁLOGO PÚBLICO                      -->
+    <!-- ========================================================= -->
+
+    <!-- 1. CATÁLOGO VISUAL -->
+    <section id="view-catalogo" class="space-y-8">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-editorial text-2xl font-bold text-white">Galería de Trabajos y Diseños</h3>
+            <p class="text-xs text-pink-200/70">Tocá "Elegir este diseño" para llevarlo directo a tu reserva</p>
+          </div>
+        </div>
+        <div id="grid-galeria" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div>
+        <h3 class="font-editorial text-2xl font-bold text-white mb-1">Servicios y Valores</h3>
+        <p class="text-xs text-pink-200/70 mb-4">Seleccioná el servicio que querés realizarte</p>
+        <div id="grid-servicios-catalogo" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 2. RESERVAR Y ABONAR (MERCADO PAGO + ALIAS) -->
+    <section id="view-reservar" class="hidden max-w-2xl mx-auto glass-card rounded-3xl p-6 space-y-5">
+      <div>
+        <h3 class="font-editorial text-2xl font-bold text-white">Reservá tu Turno</h3>
+        <p class="text-xs text-pink-200/75">Elegí servicio, día, horario y aboná la seña por Mercado Pago o transferencia</p>
+      </div>
+
+      <div id="aviso-login-reserva" class="hidden p-4 rounded-2xl bg-pink-500/15 border border-pink-400/40 text-xs text-pink-100 flex flex-wrap items-center justify-between gap-3">
+        <span>Para confirmar una reserva necesitás iniciar sesión con tu usuario y contraseña.</span>
+        <button type="button" id="btn-login-desde-reserva" class="px-3.5 py-2 rounded-xl btn-gradient text-white font-bold cursor-pointer">
+          Entrar o Crear Cuenta
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-pink-300 mb-1.5">1. Servicio</label>
+          <select id="select-servicio-reserva"
+            class="w-full bg-[#130b1d] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-pink-300 mb-1.5">2. Diseño de referencia (opcional)</label>
+          <input type="text" id="input-diseno-ref" placeholder="Ej: Francesa Milky / a definir"
+            class="w-full bg-[#130b1d] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-pink-300 mb-1.5">3. Elegí el día</label>
+          <input type="date" id="input-fecha-reserva"
+            class="w-full bg-[#130b1d] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-pink-300 mb-1.5">4. Tu teléfono / WhatsApp</label>
+          <input type="text" id="input-tel-reserva" placeholder="Ej: 3855123456"
+            class="w-full bg-[#130b1d] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <label class="text-xs font-bold text-pink-300">5. Horarios disponibles</label>
+          <span class="text-[11px] text-pink-200/60">Verde: Libre • Violeta: Pendiente • Rojo: Ocupado</span>
+        </div>
+        <div id="grid-horarios-unas" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+      </div>
+
+      <!-- CAJA DE PAGO / MERCADO PAGO / ALIAS -->
+      <div class="rounded-2xl bg-gradient-to-br from-pink-950/50 to-purple-950/50 border border-pink-400/35 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p id="res-srv-nombre" class="text-sm font-bold text-white">Servicio</p>
+            <p id="res-srv-detalle" class="text-xs text-pink-200/75">Elegí un horario libre</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] uppercase text-pink-200/60">Total</p>
+            <p id="res-srv-total" class="text-lg font-extrabold text-white">$0</p>
+          </div>
+        </div>
+
+        <div class="pt-2.5 border-t border-pink-400/20 flex items-center justify-between">
+          <span id="res-abono-label" class="text-xs font-semibold text-pink-200">Abono para congelar turno:</span>
+          <span id="res-abono-monto" class="text-2xl font-extrabold text-pink-300">$0</span>
+        </div>
+
+        <div class="pt-2.5 border-t border-pink-400/20 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-[10px] uppercase text-pink-200/60">Alias para transferir</p>
+            <p id="res-alias-texto" class="text-sm font-bold text-white">velvet.nails.mp</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-copiar-alias"
+              class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-pink-300/35 text-xs font-bold text-white cursor-pointer">
+              📋 Copiar Alias
+            </button>
+            <a id="btn-pagar-mp" href="https://link.mercadopago.com.ar/" target="_blank" rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition">
+              💳 Abonar en Mercado Pago
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div id="alerta-reserva-unas" class="hidden p-4 rounded-2xl text-xs"></div>
+
+      <button type="button" id="btn-confirmar-reserva"
+        class="w-full py-3.5 rounded-2xl btn-gradient text-white font-extrabold text-sm uppercase tracking-wider shadow-lg shadow-pink-950/60 cursor-pointer">
+        Confirmar Solicitud de Turno
+      </button>
+    </section>
+
+    <!-- 3. MIS TURNOS (CLIENTA) -->
+    <section id="view-mis-turnos" class="hidden max-w-2xl mx-auto glass-card rounded-3xl p-6 space-y-4">
+      <h3 class="font-editorial text-2xl font-bold text-white">Mis Turnos Reservados</h3>
+      <p class="text-xs text-pink-200/75">Acá ves el estado de tus reservas, el alias y el botón directo de Mercado Pago para abonar.</p>
+      <div id="lista-mis-turnos" class="space-y-3"></div>
+    </section>
+
+    <!-- 4. UBICACIÓN / CÓMO LLEGAR -->
+    <section id="view-ubicacion" class="hidden max-w-3xl mx-auto glass-card rounded-3xl p-6 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-pink-300">Dónde encontrarnos</span>
+          <h3 id="ubi-nombre-estudio" class="font-editorial text-3xl font-bold text-white mt-0.5">VELVET NAILS STUDIO</h3>
+          <p id="ubi-direccion" class="text-sm text-pink-100 mt-2 font-semibold">Av. Belgrano 450, Local 2 • Santiago del Estero</p>
+          <p id="ubi-referencia" class="text-xs text-pink-200/75 mt-1">A media cuadra de la plaza principal, timbre B.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <a id="ubi-btn-maps" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl btn-gradient text-white text-xs font-bold shadow-md">
+            📍 Abrir en Google Maps
+          </a>
+          <a id="ubi-btn-wa" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+            💬 Consultar por WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-pink-400/25 h-72 bg-zinc-900">
+        <iframe id="ubi-iframe" src="https://maps.google.com/maps?q=Santiago%20del%20Estero&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
+    <!-- 5. MENSAJERÍA DIRECTA + WHATSAPP (CLIENTA) -->
+    <section id="view-mensajes" class="hidden max-w-2xl mx-auto glass-card rounded-3xl p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="font-editorial text-2xl font-bold text-white">Mensajería Directa con el Estudio</h3>
+          <p class="text-xs text-pink-200/75">Escribinos por acá o abrí WhatsApp directo</p>
+        </div>
+        <a id="msg-btn-wa" href="#" target="_blank" rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+          💬 Ir a WhatsApp
+        </a>
+      </div>
+
+      <div id="chat-box-client" class="h-72 overflow-y-auto rounded-2xl bg-[#120a1c] border border-pink-400/20 p-4 space-y-2.5"></div>
+
+      <div class="flex gap-2">
+        <input type="text" id="input-chat-client" placeholder="Escribí tu consulta o avisá que ya abonaste..."
+          class="flex-1 bg-[#130b1d] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+        <button type="button" id="btn-send-chat-client"
+          class="px-5 py-2.5 rounded-xl btn-gradient text-white text-xs font-bold cursor-pointer">
+          Enviar
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VISTAS EXCLUSIVAS DEL ADMINISTRADOR                       -->
+    <!-- ========================================================= -->
+
+    <!-- ADMIN 1: VER Y GESTIONAR TURNOS -->
+    <section id="view-admin-turnos" class="hidden glass-card rounded-3xl p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="font-editorial text-2xl font-bold text-white">Turnos Reservados</h3>
+          <p class="text-xs text-pink-200/75">Confirmá abonos recibidos, liberá horarios o avisá por WhatsApp a la clienta</p>
+        </div>
+        <button type="button" id="btn-refresh-admin-turnos"
+          class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-pink-200 cursor-pointer">
+          🔄 Actualizar lista
+        </button>
+      </div>
+      <div id="lista-admin-turnos" class="space-y-3"></div>
+    </section>
+
+    <!-- ADMIN 2: SUBIR Y QUITAR IMÁGENES DEL CATÁLOGO -->
+    <section id="view-admin-galeria" class="hidden glass-card rounded-3xl p-6 space-y-6">
+      <div>
+        <h3 class="font-editorial text-2xl font-bold text-white">Administrar Imágenes del Catálogo</h3>
+        <p class="text-xs text-pink-200/75">Subí fotos desde tu galería/celular o pegá un enlace, y quitá las que ya no uses</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#130b1d] border border-pink-400/25 grid grid-cols-1 md:grid-cols-2 gap-3">
+        <input type="text" id="admin-img-titulo" placeholder="Título del diseño (ej: Soft Gel Glazed)"
+          class="bg-[#0b0710] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-xs text-white">
+        <input type="text" id="admin-img-cat" placeholder="Categoría (ej: Soft Gel / Kapping)"
+          class="bg-[#0b0710] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-xs text-white">
+        <input type="number" id="admin-img-precio" placeholder="Precio sugerido ($)"
+          class="bg-[#0b0710] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-xs text-white">
+        <input type="text" id="admin-img-url" placeholder="Pegar URL de imagen o subir archivo abajo"
+          class="bg-[#0b0710] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-xs text-white">
+
+        <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-pink-200 cursor-pointer">
+            <span>📁 Elegir foto desde celular / PC</span>
+            <input type="file" id="admin-img-file" accept="image/*" class="hidden">
+          </label>
+          <button type="button" id="btn-admin-add-img"
+            class="px-5 py-2.5 rounded-xl btn-gradient text-white text-xs font-bold cursor-pointer">
+            + Publicar en Catálogo
+          </button>
+        </div>
+      </div>
+
+      <div id="grid-admin-galeria" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ADMIN 3: MODIFICAR PRECIOS, SERVICIOS, ABONO Y UBICACIÓN -->
+    <section id="view-admin-precios" class="hidden glass-card rounded-3xl p-6 space-y-6">
+      <div>
+        <h3 class="font-editorial text-2xl font-bold text-white">Modificar Precios, Abono y Datos del Estudio</h3>
+        <p class="text-xs text-pink-200/75">Editá los valores de cada servicio, el alias/link de Mercado Pago y la dirección</p>
+      </div>
+
+      <!-- Listado editable de servicios y precios -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-pink-300">Servicios y Precios Actuales</h4>
+        <div id="lista-admin-servicios" class="space-y-2.5"></div>
+
+        <!-- Agregar nuevo servicio -->
+        <div class="p-4 rounded-2xl bg-[#130b1d] border border-pink-400/25 grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          <input type="text" id="new-srv-nombre" placeholder="Nuevo servicio"
+            class="bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+          <input type="number" id="new-srv-duracion" placeholder="Minutos (ej: 60)"
+            class="bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+          <input type="number" id="new-srv-precio" placeholder="Precio ($)"
+            class="bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+          <button type="button" id="btn-add-srv"
+            class="py-2 rounded-xl btn-gradient text-white text-xs font-bold cursor-pointer">
+            + Agregar Servicio
+          </button>
+          <input type="text" id="new-srv-desc" placeholder="Descripción breve del servicio"
+            class="sm:col-span-4 bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+        </div>
+      </div>
+
+      <!-- Configuración general -->
+      <div class="p-4 rounded-2xl bg-[#130b1d] border border-pink-400/25 space-y-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-pink-300">Cobro, Horarios y Ubicación</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-pink-200/70 mb-1">Nombre del Estudio</label>
+            <input type="text" id="cfg-nombre" class="w-full bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[11px] text-pink-200/70 mb-1">Estado del Local</label>
+            <input type="text" id="cfg-estado" class="w-full bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[11px] text-pink-200/70 mb-1">Tipo de Abono</label>
+            <select id="cfg-abono-tipo" class="w-full bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="porcentaje">Porcentaje (%)</option>
+              <option value="fijo">Monto fijo ($)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] text-pink-200/70 mb-1">Valor Abono (% o $)</label>
+            <input type="number" id="cfg-abono-valor" class="w-full bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[11px] text-pink-200/70 mb-1">Alias para Transferencia</label>
+            <input type="text" id="cfg-alias" class="w-full bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[11px] text-pink-200/70 mb-1">Link de Mercado Pago</label>
+            <input type="text" id="cfg-mp" class="w-full bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[11px] text-pink-200/70 mb-1">WhatsApp del Estudio</label>
+            <input type="text" id="cfg-wa" class="w-full bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[11px] text-pink-200/70 mb-1">Horarios (separados por coma)</label>
+            <input type="text" id="cfg-horarios" class="w-full bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[11px] text-pink-200/70 mb-1">Dirección del Local</label>
+            <input type="text" id="cfg-direccion" class="w-full bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[11px] text-pink-200/70 mb-1">Enlace Google Maps</label>
+            <input type="text" id="cfg-maps" class="w-full bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+          </div>
+        </div>
+        <button type="button" id="btn-save-cfg"
+          class="w-full py-2.5 rounded-xl btn-gradient text-white text-xs font-bold cursor-pointer">
+          Guardar Configuración del Estudio
+        </button>
+        <p id="msg-save-cfg" class="hidden text-xs text-emerald-400"></p>
+      </div>
+    </section>
+
+    <!-- ADMIN 4: MENSAJES DE CLIENTAS -->
+    <section id="view-admin-mensajes" class="hidden max-w-3xl mx-auto glass-card rounded-3xl p-6 space-y-4">
+      <h3 class="font-editorial text-2xl font-bold text-white">Mensajes Directos de Clientas</h3>
+      <div id="chat-box-admin" class="h-72 overflow-y-auto rounded-2xl bg-[#120a1c] border border-pink-400/20 p-4 space-y-2.5"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <input type="text" id="admin-reply-user" placeholder="Usuario clienta (ej: sofia)"
+          class="bg-[#130b1d] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-xs text-white">
+        <input type="text" id="admin-reply-text" placeholder="Escribir respuesta..."
+          class="sm:col-span-2 bg-[#130b1d] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-xs text-white">
+      </div>
+      <button type="button" id="btn-admin-send-msg"
+        class="w-full py-2.5 rounded-xl btn-gradient text-white text-xs font-bold cursor-pointer">
+        Responder Mensaje
+      </button>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE AUTENTICACIÓN (LOGIN / REGISTRO CLIENTA / CREAR CUENTA ADMIN APARTE) -->
+  <div id="modal-auth" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 space-y-4 relative">
+      <button type="button" id="btn-close-auth" class="absolute top-4 right-4 text-pink-200/70 hover:text-white text-sm font-bold cursor-pointer">✕</button>
+
+      <h3 class="font-editorial text-2xl font-bold text-white">Acceso a tu Cuenta</h3>
+
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#120a1c] border border-pink-400/20 text-[11px] font-bold">
+        <button type="button" id="auth-mode-login" class="py-2 rounded-lg btn-gradient text-white cursor-pointer">Iniciar Sesión</button>
+        <button type="button" id="auth-mode-client" class="py-2 rounded-lg text-pink-200/75 cursor-pointer">Soy Clienta</button>
+        <button type="button" id="auth-mode-admin" class="py-2 rounded-lg text-amber-300/80 cursor-pointer">Cuenta Admin</button>
+      </div>
+
+      <!-- FORM LOGIN -->
+      <div id="form-login" class="space-y-3">
+        <input type="text" id="login-username" placeholder="Nombre de usuario"
+          class="w-full bg-[#130b1d] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <input type="password" id="login-password" placeholder="Contraseña"
+          class="w-full bg-[#130b1d] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <button type="button" id="btn-submit-login"
+          class="w-full py-3 rounded-xl btn-gradient text-white text-xs font-extrabold uppercase cursor-pointer">
+          Entrar
+        </button>
+      </div>
+
+      <!-- FORM REGISTRO CLIENTA -->
+      <div id="form-register-client" class="hidden space-y-3">
+        <input type="text" id="reg-client-name" placeholder="Tu nombre y apellido"
+          class="w-full bg-[#130b1d] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <input type="text" id="reg-client-tel" placeholder="Tu WhatsApp (ej: 3855123456)"
+          class="w-full bg-[#130b1d] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <input type="text" id="reg-client-user" placeholder="Elegí un nombre de usuario"
+          class="w-full bg-[#130b1d] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <input type="password" id="reg-client-pass" placeholder="Creá una contraseña"
+          class="w-full bg-[#130b1d] border border-pink-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <button type="button" id="btn-submit-reg-client"
+          class="w-full py-3 rounded-xl btn-gradient text-white text-xs font-extrabold uppercase cursor-pointer">
+          Crear Cuenta de Clienta
+        </button>
+      </div>
+
+      <!-- FORM REGISTRO ADMIN APARTE -->
+      <div id="form-register-admin" class="hidden space-y-3">
+        <p class="text-[11px] text-amber-200/80 bg-amber-500/10 border border-amber-400/30 rounded-xl p-2.5">
+          Creá una cuenta exclusiva de <strong>Administrador</strong> para gestionar turnos, fotos y precios.
+        </p>
+        <input type="text" id="reg-admin-name" placeholder="Nombre del Administrador/a"
+          class="w-full bg-[#130b1d] border border-amber-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <input type="text" id="reg-admin-user" placeholder="Usuario Admin"
+          class="w-full bg-[#130b1d] border border-amber-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <input type="password" id="reg-admin-pass" placeholder="Contraseña Admin"
+          class="w-full bg-[#130b1d] border border-amber-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <input type="password" id="reg-admin-code" placeholder="Código de autorización Admin"
+          class="w-full bg-[#130b1d] border border-amber-400/30 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <button type="button" id="btn-submit-reg-admin"
+          class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold uppercase cursor-pointer">
+          Crear Cuenta Admin
+        </button>
+      </div>
+
+      <p id="auth-error" class="hidden text-xs text-red-400"></p>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const API = "/api/app";
+      let token = localStorage.getItem("velvet_token") || "";
+      let currentUser = null;
+      let config = {};
+      let servicios = [];
+      let galeria = [];
+      let estadosHorarios = {};
+      let misTurnos = [];
+      let mensajes = [];
+      let horaSeleccionada = "";
+
+      const hoy = new Date();
+      const isoHoy = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0") + "-" + String(hoy.getDate()).padStart(2, "0");
+      const inputFechaRes = document.getElementById("input-fecha-reserva");
+      inputFechaRes.value = isoHoy;
+      inputFechaRes.min = isoHoy;
+
+      function fechaAR(iso) {
+        if (!iso || !iso.includes("-")) return iso;
+        const p = iso.split("-");
+        return p[2] + "/" + p[1] + "/" + p[0];
+      }
+
+      async function getApi(params) {
+        const qs = new URLSearchParams(params || {}).toString();
+        const headers = token ? { Authorization: "Bearer " + token } : {};
+        const r = await fetch(API + (qs ? "?" + qs : ""), { headers });
+        return await r.json();
+      }
+
+      async function postApi(body) {
+        const headers = { "Content-Type": "application/json" };
+        if (token) headers.Authorization = "Bearer " + token;
+        const r = await fetch(API, { method: "POST", headers, body: JSON.stringify(body || {}) });
+        return await r.json();
+      }
+
+      function showTab(tabName) {
+        const allViews = [
+          "catalogo", "reservar", "mis-turnos", "ubicacion", "mensajes",
+          "admin-turnos", "admin-galeria", "admin-precios", "admin-mensajes"
+        ];
+        allViews.forEach(v => {
+          const el = document.getElementById("view-" + v);
+          if (el) el.classList.toggle("hidden", v !== tabName);
+        });
+
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          const active = btn.getAttribute("data-tab") === tabName;
+          btn.className = active
+            ? "tab-btn py-2.5 px-3 rounded-xl text-xs font-bold btn-gradient text-white cursor-pointer"
+            : "tab-btn py-2.5 px-3 rounded-xl text-xs font-bold text-pink-100/80 hover:bg-white/5 cursor-pointer";
+        });
+
+        if (tabName === "admin-turnos" || tabName === "admin-mensajes") loadAdminData();
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => showTab(btn.getAttribute("data-tab")));
+      });
+      document.querySelectorAll(".nav-jump").forEach(btn => {
+        btn.addEventListener("click", () => showTab(btn.getAttribute("data-nav")));
+      });
+
+      function renderAuthUI() {
+        const authBar = document.getElementById("auth-bar");
+        const menuClient = document.getElementById("menu-client");
+        const menuAdmin = document.getElementById("menu-admin");
+        const avisoLogin = document.getElementById("aviso-login-reserva");
+
+        if (!currentUser) {
+          authBar.innerHTML = `
+            <button type="button" id="btn-open-auth"
+              class="px-4 py-2 rounded-xl btn-gradient text-white text-xs font-bold shadow-md cursor-pointer">
+              Iniciar Sesión / Registrarme
+            </button>`;
+          document.getElementById("btn-open-auth").addEventListener("click", openAuthModal);
+          menuClient.classList.remove("hidden");
+          menuAdmin.classList.add("hidden");
+          avisoLogin.classList.remove("hidden");
+          showTab("catalogo");
+          return;
+        }
+
+        const badgeRole = currentUser.role === "admin"
+          ? '<span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-bold">ADMIN</span>'
+          : '<span class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 text-[10px] font-bold">CLIENTA</span>';
+
+        authBar.innerHTML = `
+          <div class="flex items-center gap-2 bg-white/5 border border-pink-400/25 px-3 py-1.5 rounded-xl">
+            <span class="text-xs font-bold text-white">@${currentUser.username}</span>
+            ${badgeRole}
+            <button type="button" id="btn-logout" class="ml-1 text-[11px] text-red-300 hover:underline cursor-pointer">Salir</button>
+          </div>`;
+
+        document.getElementById("btn-logout").addEventListener("click", async () => {
+          await postApi({ action: "logout" });
+          token = "";
+          currentUser = null;
+          localStorage.removeItem("velvet_token");
+          renderAuthUI();
+        });
+
+        if (currentUser.role === "admin") {
+          menuClient.classList.add("hidden");
+          menuAdmin.classList.remove("hidden");
+          renderAdminGaleria();
+          renderAdminServicios();
+          fillAdminConfig();
+          showTab("admin-turnos");
+        } else {
+          menuClient.classList.remove("hidden");
+          menuAdmin.classList.add("hidden");
+          avisoLogin.classList.add("hidden");
+          if (currentUser.telefono) {
+            document.getElementById("input-tel-reserva").value = currentUser.telefono;
+          }
+          renderMisTurnos();
+          renderChatClient();
+          showTab("catalogo");
+        }
+      }
+
+      function applyConfigUI() {
+        document.getElementById("nav-studio-name").textContent = config.nombreEstudio || "VELVET NAILS STUDIO";
+        document.getElementById("nav-studio-status").textContent = config.estadoLocal || "Abierto";
+        document.getElementById("res-alias-texto").textContent = config.aliasSena || "velvet.nails.mp";
+        document.getElementById("btn-pagar-mp").href = config.mercadoPagoUrl || "https://link.mercadopago.com.ar/";
+
+        document.getElementById("ubi-nombre-estudio").textContent = config.nombreEstudio || "VELVET NAILS STUDIO";
+        document.getElementById("ubi-direccion").textContent = config.direccionTexto || "";
+        document.getElementById("ubi-referencia").textContent = config.referenciaLugar || "";
+        document.getElementById("ubi-btn-maps").href = config.mapsUrl || "https://www.google.com/maps";
+        if (config.mapsEmbedUrl) document.getElementById("ubi-iframe").src = config.mapsEmbedUrl;
+
+        const waNum = String(config.whatsappStudio || "").replace(/[^0-9]/g, "");
+        const waHref = waNum ? "https://wa.me/549" + waNum.replace(/^549?/, "") : "#";
+        document.getElementById("hero-wa-btn").href = waHref;
+        document.getElementById("ubi-btn-wa").href = waHref;
+        document.getElementById("msg-btn-wa").href = waHref;
+      }
+
+      function renderCatalogo() {
+        const galGrid = document.getElementById("grid-galeria");
+        galGrid.innerHTML = "";
+        galeria.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "glass-card rounded-2xl overflow-hidden flex flex-col justify-between";
+          card.innerHTML = `
+            <div>
+              <div class="h-44 bg-zinc-900 overflow-hidden">
+                <img src="${item.imageUrl}" alt="${item.titulo}" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+              </div>
+              <div class="p-3.5">
+                <span class="text-[10px] uppercase font-bold text-pink-300">${item.categoria}</span>
+                <h4 class="text-sm font-bold text-white mt-0.5">${item.titulo}</h4>
+                <p class="text-xs text-pink-200/75 mt-1">Ref: $${Number(item.precioRef || 0).toLocaleString("es-AR")}</p>
+              </div>
+            </div>
+            <div class="px-3.5 pb-3.5">
+              <button type="button" class="w-full py-2 rounded-xl bg-pink-500/20 hover:bg-pink-500/35 border border-pink-400/40 text-pink-200 text-xs font-bold cursor-pointer">
+                Elegir este diseño
+              </button>
+            </div>`;
+          card.querySelector("button").addEventListener("click", () => {
+            document.getElementById("input-diseno-ref").value = item.titulo;
+            showTab("reservar");
+          });
+          galGrid.appendChild(card);
+        });
+
+        const srvGrid = document.getElementById("grid-servicios-catalogo");
+        const selSrv = document.getElementById("select-servicio-reserva");
+        srvGrid.innerHTML = "";
+        selSrv.innerHTML = "";
+
+        servicios.forEach(s => {
+          const opt = document.createElement("option");
+          opt.value = s.id;
+          opt.textContent = `${s.nombre} (${s.duracion} min) - $${Number(s.precio).toLocaleString("es-AR")}`;
+          selSrv.appendChild(opt);
+
+          const card = document.createElement("div");
+          card.className = "glass-card rounded-2xl p-4 flex flex-col justify-between gap-3";
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-pink-300">${s.categoria} • ${s.duracion} min</span>
+                <span class="text-lg font-extrabold text-white">$${Number(s.precio).toLocaleString("es-AR")}</span>
+              </div>
+              <h4 class="text-base font-bold text-white mt-1">${s.nombre}</h4>
+              <p class="text-xs text-pink-100/70 mt-1">${s.descripcion || ""}</p>
+            </div>
+            <button type="button" class="w-full py-2 rounded-xl btn-gradient text-white text-xs font-bold cursor-pointer">
+              Reservar este servicio
+            </button>`;
+          card.querySelector("button").addEventListener("click", () => {
+            selSrv.value = s.id;
+            updateResumenReserva();
+            showTab("reservar");
+          });
+          srvGrid.appendChild(card);
+        });
+
+        renderHorariosReserva();
+        updateResumenReserva();
+      }
+
+      function renderHorariosReserva() {
+        const grid = document.getElementById("grid-horarios-unas");
+        grid.innerHTML = "";
+        const lista = config.horariosDisponibles || [];
+        lista.forEach(h => {
+          const est = String(estadosHorarios[h] || "").toLowerCase();
+          const ocupado = est.includes("confirmado");
+          const pendiente = est.includes("pendiente");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = ocupado || pendiente;
+
+          if (ocupado) {
+            btn.className = "py-2.5 px-2 rounded-xl bg-red-950/50 border border-red-500/35 text-red-300 text-xs font-semibold line-through cursor-not-allowed";
+            btn.textContent = h + " Ocupado";
+          } else if (pendiente) {
+            btn.className = "py-2.5 px-2 rounded-xl bg-purple-950/60 border border-purple-400/45 text-purple-200 text-xs font-semibold cursor-not-allowed";
+            btn.textContent = h + " Pendiente";
+          } else if (horaSeleccionada === h) {
+            btn.className = "py-2.5 px-2 rounded-xl btn-gradient text-white text-xs font-extrabold cursor-pointer";
+            btn.textContent = h + " ✓";
+          } else {
+            btn.className = "py-2.5 px-2 rounded-xl bg-emerald-950/35 hover:border-pink-400 border border-emerald-500/40 text-emerald-300 text-xs font-semibold cursor-pointer";
+            btn.textContent = h + " Libre";
+            btn.addEventListener("click", () => {
+              horaSeleccionada = h;
+              renderHorariosReserva();
+              updateResumenReserva();
+            });
+          }
+          grid.appendChild(btn);
+        });
+      }
+
+      function updateResumenReserva() {
+        const srvId = document.getElementById("select-servicio-reserva").value;
+        const srv = servicios.find(s => s.id === srvId) || servicios[0];
+        if (!srv) return;
+        const total = Number(srv.precio) || 0;
+        const val = Number(config.abonoValor) || 0;
+        const abono = config.abonoTipo === "fijo"
+          ? Math.max(0, Math.min(total, Math.round(val)))
+          : Math.max(0, Math.round((total * val) / 100));
+
+        document.getElementById("res-srv-nombre").textContent = srv.nombre;
+        document.getElementById("res-srv-detalle").textContent = horaSeleccionada
+          ? `${fechaAR(inputFechaRes.value)} a las ${horaSeleccionada} hs (${srv.duracion} min)`
+          : `${fechaAR(inputFechaRes.value)} • Seleccioná un horario libre`;
+        document.getElementById("res-srv-total").textContent = "$" + total.toLocaleString("es-AR");
+        document.getElementById("res-abono-label").textContent = config.abonoTipo === "fijo"
+          ? "Abono fijo para congelar turno:"
+          : `Abono (${val}%) para congelar turno:`;
+        document.getElementById("res-abono-monto").textContent = "$" + abono.toLocaleString("es-AR");
+      }
+
+      document.getElementById("select-servicio-reserva").addEventListener("change", updateResumenReserva);
+      inputFechaRes.addEventListener("change", async () => {
+        horaSeleccionada = "";
+        const d = await getApi({ action: "horarios", fecha: fechaAR(inputFechaRes.value) });
+        if (d && d.ok) estadosHorarios = d.estadosHorarios || {};
+        renderHorariosReserva();
+        updateResumenReserva();
+      });
+
+      document.getElementById("btn-copiar-alias").addEventListener("click", function() {
+        if (navigator.clipboard) navigator.clipboard.writeText(config.aliasSena || "");
+        this.textContent = "✓ Copiado";
+        setTimeout(() => { this.textContent = "📋 Copiar Alias"; }, 2000);
+      });
+
+      document.getElementById("btn-confirmar-reserva").addEventListener("click", async () => {
+        const alerta = document.getElementById("alerta-reserva-unas");
+        if (!currentUser || currentUser.role !== "client") {
+          openAuthModal();
+          return;
+        }
+        if (!horaSeleccionada) {
+          alerta.className = "p-4 rounded-2xl text-xs bg-pink-500/20 border border-pink-400/40 text-pink-100";
+          alerta.textContent = "Elegí un horario Libre antes de confirmar.";
+          alerta.classList.remove("hidden");
+          return;
+        }
+        const res = await postApi({
+          action: "reservarTurno",
+          fecha: fechaAR(inputFechaRes.value),
+          hora: horaSeleccionada,
+          servicioId: document.getElementById("select-servicio-reserva").value,
+          disenoRef: document.getElementById("input-diseno-ref").value,
+          telefono: document.getElementById("input-tel-reserva").value
+        });
+
+        if (res && res.ok) {
+          alerta.className = "p-4 rounded-2xl text-xs bg-emerald-950/60 border border-emerald-400/40 text-emerald-100 space-y-2";
+          alerta.innerHTML = `
+            <p class="font-bold text-emerald-300">¡Turno ${res.turno.id} registrado como Pendiente de abono!</p>
+            <p>Podés abonar <strong>$${Number(res.turno.abonoMonto).toLocaleString("es-AR")}</strong> tocando <strong>Abonar en Mercado Pago</strong> o transfiriendo al alias <strong>${res.pago.aliasSena}</strong>.</p>
+            ${res.pago.waStudioUrl ? `<a href="${res.pago.waStudioUrl}" target="_blank" class="inline-block px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold">Enviar comprobante por WhatsApp</a>` : ""}
+          `;
+          alerta.classList.remove("hidden");
+          horaSeleccionada = "";
+          await bootstrap();
+        } else {
+          alerta.className = "p-4 rounded-2xl text-xs bg-red-950/60 border border-red-500/40 text-red-200";
+          alerta.textContent = (res && res.mensaje) ? res.mensaje : "No se pudo reservar.";
+          alerta.classList.remove("hidden");
+        }
+      });
+
+      function renderMisTurnos() {
+        const cont = document.getElementById("lista-mis-turnos");
+        cont.innerHTML = "";
+        if (!currentUser) {
+          cont.innerHTML = '<p class="text-xs text-pink-200/70">Iniciá sesión para ver tus turnos.</p>';
+          return;
+        }
+        if (misTurnos.length === 0) {
+          cont.innerHTML = '<p class="text-xs text-pink-200/70">Todavía no tenés turnos reservados.</p>';
+          return;
+        }
+        misTurnos.forEach(t => {
+          const card = document.createElement("div");
+          card.className = "p-4 rounded-2xl bg-[#130b1d] border border-pink-400/25 space-y-2";
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-pink-300">${t.fecha} • ${t.hora} hs (${t.id})</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-200 font-bold">${t.estado}</span>
+            </div>
+            <p class="text-sm font-bold text-white">${t.servicioNombre}</p>
+            <p class="text-xs text-pink-200/70">Diseño: ${t.disenoRef} • Abono: $${Number(t.abonoMonto).toLocaleString("es-AR")} • Alias: ${config.aliasSena}</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a href="${config.mercadoPagoUrl}" target="_blank" class="px-3 py-1.5 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold">💳 Abonar en Mercado Pago</a>
+              ${!String(t.estado).toLowerCase().includes("cancelado") ? `<button type="button" class="btn-cancel-t px-3 py-1.5 rounded-xl bg-red-500/20 border border-red-400/40 text-red-200 text-xs font-bold cursor-pointer">Cancelar</button>` : ""}
+            </div>`;
+          const btnCancel = card.querySelector(".btn-cancel-t");
+          if (btnCancel) {
+            btnCancel.addEventListener("click", async () => {
+              await postApi({ action: "cancelarMiTurno", turnoId: t.id });
+              await bootstrap();
+            });
+          }
+          cont.appendChild(card);
+        });
+      }
+
+      function renderChatClient() {
+        const box = document.getElementById("chat-box-client");
+        box.innerHTML = "";
+        if (!currentUser) {
+          box.innerHTML = '<p class="text-xs text-pink-200/70">Iniciá sesión para escribir un mensaje directo al estudio.</p>';
+          return;
+        }
+        mensajes.forEach(m => {
+          const isMe = m.senderRole === "client";
+          const div = document.createElement("div");
+          div.className = isMe ? "text-right" : "text-left";
+          div.innerHTML = `
+            <div class="inline-block max-w-[85%] px-3.5 py-2 rounded-2xl text-xs ${isMe ? "btn-gradient text-white" : "bg-white/10 text-pink-100"}">
+              <p class="text-[10px] opacity-75 font-bold mb-0.5">${m.senderName} • ${m.fechaHora}</p>
+              <p>${m.texto}</p>
+            </div>`;
+          box.appendChild(div);
+        });
+        box.scrollTop = box.scrollHeight;
+      }
+
+      document.getElementById("btn-send-chat-client").addEventListener("click", async () => {
+        if (!currentUser) { openAuthModal(); return; }
+        const inp = document.getElementById("input-chat-client");
+        const txt = inp.value.trim();
+        if (!txt) return;
+        inp.value = "";
+        await postApi({ action: "enviarMensaje", texto: txt });
+        await bootstrap();
+      });
+
+      // =====================================================
+      // FUNCIONES DEL ADMINISTRADOR
+      // =====================================================
+      async function loadAdminData() {
+        const d = await getApi({ action: "adminData" });
+        if (!d || !d.ok) return;
+        const contT = document.getElementById("lista-admin-turnos");
+        contT.innerHTML = "";
+        if (!d.turnos || d.turnos.length === 0) {
+          contT.innerHTML = '<p class="text-xs text-pink-200/70">Aún no hay turnos registrados.</p>';
+        } else {
+          d.turnos.forEach(t => {
+            const card = document.createElement("div");
+            card.className = "p-4 rounded-2xl bg-[#130b1d] border border-pink-400/25 flex flex-wrap items-center justify-between gap-3";
+            card.innerHTML = `
+              <div class="space-y-1">
+                <p class="text-xs font-bold text-pink-300">${t.fecha} • ${t.hora} hs • ${t.id} (${t.estado})</p>
+                <p class="text-sm font-bold text-white">${t.clienteNombre} (@${t.clienteUsername}) — ${t.telefono}</p>
+                <p class="text-xs text-pink-200/75">${t.servicioNombre} • Diseño: ${t.disenoRef} • Abono: $${Number(t.abonoMonto).toLocaleString("es-AR")}</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="btn-adm-ok px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold cursor-pointer">✓ Confirmar Abono</button>
+                <button type="button" class="btn-adm-no px-3 py-2 rounded-xl bg-red-500/20 border border-red-400/40 text-red-300 text-xs font-bold cursor-pointer">✕ Cancelar</button>
+              </div>`;
+            card.querySelector(".btn-adm-ok").addEventListener("click", async () => {
+              const r = await postApi({ action: "adminActualizarTurno", turnoId: t.id, estado: "Confirmado" });
+              if (r && r.waClienteUrl) window.open(r.waClienteUrl, "_blank");
+              loadAdminData();
+            });
+            card.querySelector(".btn-adm-no").addEventListener("click", async () => {
+              await postApi({ action: "adminActualizarTurno", turnoId: t.id, estado: "Cancelado" });
+              loadAdminData();
+            });
+            contT.appendChild(card);
+          });
+        }
+
+        const boxAdm = document.getElementById("chat-box-admin");
+        boxAdm.innerHTML = "";
+        (d.mensajes || []).forEach(m => {
+          const div = document.createElement("div");
+          div.className = "p-2.5 rounded-xl bg-white/5 border border-pink-400/15 text-xs";
+          div.innerHTML = `<p class="text-[10px] text-pink-300 font-bold">Clienta: @${m.clienteUsername} • ${m.senderName} (${m.fechaHora})</p><p class="text-white mt-0.5">${m.texto}</p>`;
+          boxAdm.appendChild(div);
+        });
+      }
+
+      document.getElementById("btn-refresh-admin-turnos").addEventListener("click", loadAdminData);
+
+      document.getElementById("btn-admin-send-msg").addEventListener("click", async () => {
+        const u = document.getElementById("admin-reply-user").value.trim();
+        const txt = document.getElementById("admin-reply-text").value.trim();
+        if (!u || !txt) return;
+        document.getElementById("admin-reply-text").value = "";
+        await postApi({ action: "enviarMensaje", clienteUsername: u, texto: txt });
+        loadAdminData();
+      });
+
+      function renderAdminGaleria() {
+        const grid = document.getElementById("grid-admin-galeria");
+        grid.innerHTML = "";
+        galeria.forEach(g => {
+          const card = document.createElement("div");
+          card.className = "rounded-2xl bg-[#130b1d] border border-pink-400/25 overflow-hidden";
+          card.innerHTML = `
+            <img src="${g.imageUrl}" alt="${g.titulo}" class="w-full h-36 object-cover">
+            <div class="p-3 space-y-2">
+              <p class="text-xs font-bold text-white">${g.titulo}</p>
+              <p class="text-[11px] text-pink-200/70">${g.categoria} • $${Number(g.precioRef || 0).toLocaleString("es-AR")}</p>
+              <button type="button" class="w-full py-1.5 rounded-lg bg-red-500/20 border border-red-400/40 text-red-300 text-xs font-bold cursor-pointer">
+                Quitar imagen
+              </button>
+            </div>`;
+          card.querySelector("button").addEventListener("click", async () => {
+            const r = await postApi({ action: "adminEliminarImagen", id: g.id });
+            if (r && r.ok) {
+              galeria = r.galeria;
+              renderAdminGaleria();
+              renderCatalogo();
+            }
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById("admin-img-file").addEventListener("change", function(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById("admin-img-url").value = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("btn-admin-add-img").addEventListener("click", async () => {
+        const titulo = document.getElementById("admin-img-titulo").value.trim();
+        const categoria = document.getElementById("admin-img-cat").value.trim() || "Diseño";
+        const precioRef = Number(document.getElementById("admin-img-precio").value) || 0;
+        const imageUrl = document.getElementById("admin-img-url").value.trim();
+        if (!titulo || !imageUrl) return;
+        const r = await postApi({ action: "adminAgregarImagen", titulo, categoria, precioRef, imageUrl });
+        if (r && r.ok) {
+          galeria = r.galeria;
+          document.getElementById("admin-img-titulo").value = "";
+          document.getElementById("admin-img-url").value = "";
+          renderAdminGaleria();
+          renderCatalogo();
+        }
+      });
+
+      function renderAdminServicios() {
+        const cont = document.getElementById("lista-admin-servicios");
+        cont.innerHTML = "";
+        servicios.forEach(s => {
+          const row = document.createElement("div");
+          row.className = "p-3.5 rounded-2xl bg-[#130b1d] border border-pink-400/25 grid grid-cols-1 sm:grid-cols-5 gap-2 items-center";
+          row.innerHTML = `
+            <input type="text" value="${s.nombre}" class="srv-n sm:col-span-2 bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+            <input type="number" value="${s.duracion}" class="srv-d bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+            <input type="number" value="${s.precio}" class="srv-p bg-[#0b0710] border border-pink-400/30 rounded-xl px-3 py-2 text-xs text-white">
+            <div class="flex gap-1.5">
+              <button type="button" class="btn-s-save flex-1 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-bold cursor-pointer">Guardar</button>
+              <button type="button" class="btn-s-del px-2.5 py-2 rounded-xl bg-red-500/20 text-red-300 text-xs font-bold cursor-pointer">✕</button>
+            </div>`;
+          row.querySelector(".btn-s-save").addEventListener("click", async () => {
+            const r = await postApi({
+              action: "adminGuardarServicio",
+              id: s.id,
+              nombre: row.querySelector(".srv-n").value,
+              descripcion: s.descripcion,
+              duracion: Number(row.querySelector(".srv-d").value),
+              precio: Number(row.querySelector(".srv-p").value),
+              categoria: s.categoria
+            });
+            if (r && r.ok) {
+              servicios = r.servicios;
+              renderAdminServicios();
+              renderCatalogo();
+            }
+          });
+          row.querySelector(".btn-s-del").addEventListener("click", async () => {
+            const r = await postApi({ action: "adminEliminarServicio", id: s.id });
+            if (r && r.ok) {
+              servicios = r.servicios;
+              renderAdminServicios();
+              renderCatalogo();
+            }
+          });
+          cont.appendChild(row);
+        });
+      }
+
+      document.getElementById("btn-add-srv").addEventListener("click", async () => {
+        const nombre = document.getElementById("new-srv-nombre").value.trim();
+        const duracion = Number(document.getElementById("new-srv-duracion").value) || 60;
+        const precio = Number(document.getElementById("new-srv-precio").value) || 0;
+        const descripcion = document.getElementById("new-srv-desc").value.trim();
+        if (!nombre || precio <= 0) return;
+        const r = await postApi({ action: "adminGuardarServicio", nombre, duracion, precio, descripcion, categoria: "Servicio" });
+        if (r && r.ok) {
+          servicios = r.servicios;
+          document.getElementById("new-srv-nombre").value = "";
+          document.getElementById("new-srv-precio").value = "";
+          document.getElementById("new-srv-desc").value = "";
+          renderAdminServicios();
+          renderCatalogo();
+        }
+      });
+
+      function fillAdminConfig() {
+        document.getElementById("cfg-nombre").value = config.nombreEstudio || "";
+        document.getElementById("cfg-estado").value = config.estadoLocal || "";
+        document.getElementById("cfg-abono-tipo").value = config.abonoTipo || "porcentaje";
+        document.getElementById("cfg-abono-valor").value = config.abonoValor || 50;
+        document.getElementById("cfg-alias").value = config.aliasSena || "";
+        document.getElementById("cfg-mp").value = config.mercadoPagoUrl || "";
+        document.getElementById("cfg-wa").value = config.whatsappStudio || "";
+        document.getElementById("cfg-horarios").value = (config.horariosDisponibles || []).join(", ");
+        document.getElementById("cfg-direccion").value = config.direccionTexto || "";
+        document.getElementById("cfg-maps").value = config.mapsUrl || "";
+      }
+
+      document.getElementById("btn-save-cfg").addEventListener("click", async () => {
+        const r = await postApi({
+          action: "adminGuardarConfig",
+          config: {
+            nombreEstudio: document.getElementById("cfg-nombre").value,
+            estadoLocal: document.getElementById("cfg-estado").value,
+            abonoTipo: document.getElementById("cfg-abono-tipo").value,
+            abonoValor: Number(document.getElementById("cfg-abono-valor").value),
+            aliasSena: document.getElementById("cfg-alias").value,
+            mercadoPagoUrl: document.getElementById("cfg-mp").value,
+            whatsappStudio: document.getElementById("cfg-wa").value,
+            horariosDisponibles: document.getElementById("cfg-horarios").value.split(",").map(h => h.trim()).filter(Boolean),
+            direccionTexto: document.getElementById("cfg-direccion").value,
+            mapsUrl: document.getElementById("cfg-maps").value
+          }
+        });
+        if (r && r.ok) {
+          config = r.config;
+          applyConfigUI();
+          renderCatalogo();
+          const msg = document.getElementById("msg-save-cfg");
+          msg.textContent = "✓ Cambios guardados correctamente.";
+          msg.classList.remove("hidden");
+        }
+      });
+
+      // =====================================================
+      // MODAL LOGIN / REGISTRO CLIENTA / REGISTRO ADMIN
+      // =====================================================
+      const modalAuth = document.getElementById("modal-auth");
+      const authError = document.getElementById("auth-error");
+
+      function openAuthModal() {
+        authError.classList.add("hidden");
+        modalAuth.classList.remove("hidden");
+      }
+      document.getElementById("btn-close-auth").addEventListener("click", () => modalAuth.classList.add("hidden"));
+      document.getElementById("btn-login-desde-reserva").addEventListener("click", openAuthModal);
+
+      function switchAuthMode(mode) {
+        authError.classList.add("hidden");
+        document.getElementById("form-login").classList.toggle("hidden", mode !== "login");
+        document.getElementById("form-register-client").classList.toggle("hidden", mode !== "client");
+        document.getElementById("form-register-admin").classList.toggle("hidden", mode !== "admin");
+      }
+      document.getElementById("auth-mode-login").addEventListener("click", () => switchAuthMode("login"));
+      document.getElementById("auth-mode-client").addEventListener("click", () => switchAuthMode("client"));
+      document.getElementById("auth-mode-admin").addEventListener("click", () => switchAuthMode("admin"));
+
+      document.getElementById("btn-submit-login").addEventListener("click", async () => {
+        const res = await postApi({
+          action: "login",
+          username: document.getElementById("login-username").value,
+          password: document.getElementById("login-password").value
+        });
+        if (res && res.ok) {
+          token = res.token;
+          localStorage.setItem("velvet_token", token);
+          modalAuth.classList.add("hidden");
+          await bootstrap();
+        } else {
+          authError.textContent = (res && res.mensaje) || "Error al iniciar sesión.";
+          authError.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("btn-submit-reg-client").addEventListener("click", async () => {
+        const res = await postApi({
+          action: "registerClient",
+          displayName: document.getElementById("reg-client-name").value,
+          telefono: document.getElementById("reg-client-tel").value,
+          username: document.getElementById("reg-client-user").value,
+          password: document.getElementById("reg-client-pass").value
+        });
+        if (res && res.ok) {
+          token = res.token;
+          localStorage.setItem("velvet_token", token);
+          modalAuth.classList.add("hidden");
+          await bootstrap();
+        } else {
+          authError.textContent = (res && res.mensaje) || "No se pudo crear la cuenta.";
+          authError.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("btn-submit-reg-admin").addEventListener("click", async () => {
+        const res = await postApi({
+          action: "registerAdmin",
+          displayName: document.getElementById("reg-admin-name").value,
+          username: document.getElementById("reg-admin-user").value,
+          password: document.getElementById("reg-admin-pass").value,
+          adminCode: document.getElementById("reg-admin-code").value
+        });
+        if (res && res.ok) {
+          token = res.token;
+          localStorage.setItem("velvet_token", token);
+          modalAuth.classList.add("hidden");
+          await bootstrap();
+        } else {
+          authError.textContent = (res && res.mensaje) || "No se pudo crear la cuenta Admin.";
+          authError.classList.remove("hidden");
+        }
+      });
+
+      async function bootstrap() {
+        const data = await getApi({ action: "bootstrap", fecha: fechaAR(inputFechaRes.value) });
+        if (!data || !data.ok) return;
+        currentUser = data.user || null;
+        config = data.config || {};
+        servicios = data.servicios || [];
+        galeria = data.galeria || [];
+        estadosHorarios = data.estadosHorarios || {};
+        misTurnos = data.misTurnos || [];
+        mensajes = data.misMensajes || [];
+
+        applyConfigUI();
+        renderCatalogo();
+        renderAuthUI();
+      }
+
+      bootstrap();
+    })();
+  </script>
+</body>
+</html>

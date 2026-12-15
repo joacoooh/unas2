@@ -1,0 +1,6 @@
+{
+  "name": "studio-unas-turnos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema de reserva, catalogo visual, cuentas de cliente/admin, abono con Mercado Pago / Alias, ubicacion y mensajeria directa para estudio de unas"
+}
